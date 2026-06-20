@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kontak - Free Fire</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">FREE<span>FIRE</span></a>
+      <button id="hamburger" class="hamburger">☰</button>
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="karakter.html">Karakter</a>
+        <a href="kontak.html" class="active">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>KONTAK</h1>
+    <p>Daftar dan bergabung dengan komunitas Free Fire kami</p>
+  </section>
+
+  <section class="kontak-section">
+    <div id="sukses" class="alert-sukses" style="display:none;">
+      🎉 Pendaftaran berhasil! Selamat bergabung, Survivor!
+    </div>
+
+    <form id="formKontak" class="kontak-form">
+      <div class="form-group">
+        <label>Nama / Nickname *</label>
+        <input type="text" id="nama" placeholder="Masukkan nickname kamu"/>
+        <small id="errNama" class="err"></small>
+      </div>
+
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" id="email" placeholder="email@example.com"/>
+        <small id="errEmail" class="err"></small>
+      </div>
+
+      <div class="form-group">
+        <label>Server</label>
+        <select id="server">
+          <option value="">-- Pilih Server --</option>
+          <option>Indonesia</option>
+          <option>Asia Tenggara</option>
+          <option>Global</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Mode Favorit</label>
+        <div class="radio-group">
+          <label><input type="radio" name="mode" value="solo"/> Solo</label>
+          <label><input type="radio" name="mode" value="duo"/> Duo</label>
+          <label><input type="radio" name="mode" value="squad" checked/> Squad</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Pesan / Pertanyaan *</label>
+        <textarea id="pesan" rows="4" placeholder="Tulis pesan kamu..."></textarea>
+        <small id="errPesan" class="err"></small>
+      </div>
+
+      <button type="submit" class="btn btn-orange">KIRIM →</button>
+    </form>
+  </section>
+
+  <footer>
+    <p class="footer-logo">FREE<span>FIRE</span></p>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="karakter.html">Karakter</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+    <p class="footer-copy">© 2026 Free Fire Fan Website. Bukan situs resmi Garena.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

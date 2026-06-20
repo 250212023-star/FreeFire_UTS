@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Fire - Survive to Win</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Rajdhani', Arial, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+    }
+
+    /* ── NAVBAR ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(0,0,0,0.95);
+      border-bottom: 2px solid #ff6a00;
+    }
+    .nav-inner {
+      max-width: 1000px; margin: 0 auto;
+      padding: 0 20px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: #fff; letter-spacing: 2px;
+    }
+    .logo span { color: #ff6a00; }
+    nav a {
+      color: #ccc; text-decoration: none;
+      margin-left: 20px; font-size: 0.9rem;
+      font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer;
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active { color: #ff6a00; }
+    .hamburger {
+      display: none; background: none; border: none;
+      color: #ff6a00; font-size: 1.6rem; cursor: pointer;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a0a00 50%, #0a0a0f 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(255,106,0,0.15) 0%, transparent 70%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 1000px; margin: 0 auto;
+      padding: 100px 20px 60px;
+    }
+    .tagline {
+      font-size: 0.75rem; letter-spacing: 4px;
+      color: #ff6a00; margin-bottom: 16px; font-weight: 600;
+    }
+    .hero-content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900; line-height: 1; color: #fff;
+    }
+    .hero-content h1 span { color: #ff6a00; }
+    .hero-desc {
+      max-width: 460px; color: #aaa;
+      margin: 18px 0 32px; line-height: 1.6;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex; flex-wrap: wrap;
+      background: #111118;
+      border-top: 1px solid #222; border-bottom: 1px solid #222;
+    }
+    .stat {
+      flex: 1; min-width: 150px;
+      padding: 26px 20px; text-align: center;
+      border-right: 1px solid #222;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: #ff6a00; margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.78rem; color: #888; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── FEATURES ── */
+    .features {
+      max-width: 1000px; margin: 0 auto;
+      padding: 70px 20px;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: #fff; text-align: center;
+      margin-bottom: 40px; letter-spacing: 3px;
+    }
+    .section-title::after {
+      content: ''; display: block; width: 50px; height: 3px;
+      background: #ff6a00; margin: 10px auto 0;
+    }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .feature-card {
+      background: #111118; border: 1px solid #222;
+      border-radius: 8px; padding: 26px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: #ff6a00; transform: translateY(-3px); }
+    .f-icon { font-size: 2rem; margin-bottom: 10px; }
+    .feature-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem; color: #ff6a00;
+      margin-bottom: 8px; letter-spacing: 1px;
+    }
+    .feature-card p { color: #999; font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block; padding: 12px 26px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 2px; border-radius: 4px;
+      text-decoration: none; cursor: pointer;
+      border: none; transition: all 0.2s;
+    }
+    .btn-orange { background: #ff6a00; color: #fff; }
+    .btn-orange:hover { background: #ff8c33; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #ff6a00; border: 2px solid #ff6a00; }
+    .btn-outline:hover { background: #ff6a00; color: #fff; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 100px 20px 40px; text-align: center;
+      background: linear-gradient(180deg, #1a0800 0%, #0a0a0f 100%);
+      border-bottom: 2px solid #ff6a00;
+    }
+    .page-hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900; color: #fff; letter-spacing: 4px; margin-bottom: 10px;
+    }
+    .page-hero p { color: #aaa; }
+
+    /* ── KARAKTER ── */
+    .karakter-section {
+      max-width: 1000px; margin: 0 auto;
+      padding: 50px 20px 70px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;
+    }
+    .char-card {
+      background: #111118; border: 1px solid #222;
+      border-radius: 10px; padding: 22px;
+      cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .char-card:hover { border-color: #ff6a00; transform: translateY(-3px); }
+    .char-avatar {
+      font-size: 2.2rem; background: #1a0800;
+      border-radius: 8px; width: 56px; height: 56px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      overflow: hidden;
+    }
+    .char-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 8px;
+    }
+    .char-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.88rem; color: #fff; margin-bottom: 5px; letter-spacing: 1px;
+    }
+    .char-role {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 4px; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .role-assault { background: rgba(255,106,0,0.15); color: #ff6a00; }
+    .role-speed   { background: rgba(0,200,255,0.15); color: #00c8ff; }
+    .role-intel   { background: rgba(160,100,255,0.15); color: #b06eff; }
+    .role-support { background: rgba(0,220,100,0.15); color: #00dc64; }
+    .role-tank    { background: rgba(255,200,0,0.15); color: #ffc800; }
+    .char-info p { font-size: 0.82rem; color: #888; line-height: 1.5; margin-bottom: 10px; }
+    .char-stats { display: flex; flex-direction: column; gap: 5px; }
+    .char-stats > div { display: flex; align-items: center; gap: 8px; }
+    .char-stats span { font-size: 0.7rem; color: #666; width: 40px; flex-shrink: 0; }
+    .bar { flex: 1; height: 5px; background: #222; border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #ff6a00; border-radius: 3px; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #111118; border: 1px solid #ff6a00;
+      border-radius: 12px; padding: 36px;
+      max-width: 440px; width: 100%; position: relative;
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px;
+      background: #1a0800; border: 1px solid #333;
+      color: #aaa; width: 30px; height: 30px;
+      border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+    }
+    #modalBody h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem; color: #ff6a00; margin-bottom: 6px; letter-spacing: 2px;
+    }
+    #modalBody p { color: #aaa; font-size: 0.9rem; line-height: 1.6; margin: 10px 0; }
+    .skill-box {
+      background: #1a0800; border: 1px solid rgba(255,106,0,0.2);
+      border-radius: 8px; padding: 14px; margin-top: 12px;
+    }
+    .skill-box strong { color: #ff6a00; font-size: 0.85rem; display: block; margin-bottom: 4px; }
+    .skill-box span { font-size: 0.82rem; color: #aaa; }
+
+    /* ── KONTAK ── */
+    .kontak-section {
+      max-width: 540px; margin: 0 auto;
+      padding: 50px 20px 70px;
+    }
+    .kontak-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: #ccc; letter-spacing: 1px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: #111118; border: 1px solid #333;
+      border-radius: 6px; padding: 10px 14px;
+      color: #e0e0e0; font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #ff6a00; }
+    .radio-group { display: flex; gap: 20px; flex-wrap: wrap; }
+    .radio-group label { color: #aaa; font-size: 0.9rem; cursor: pointer; }
+    .radio-group input { accent-color: #ff6a00; margin-right: 5px; }
+    .err { font-size: 0.78rem; color: #ff4444; }
+    .alert-sukses {
+      background: rgba(0,200,100,0.1); border: 1px solid #00c864;
+      color: #00c864; padding: 14px 18px; border-radius: 8px;
+      margin-bottom: 20px; font-size: 0.95rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050508; border-top: 2px solid #ff6a00;
+      text-align: center; padding: 36px 20px;
+    }
+    .footer-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem; font-weight: 900; color: #fff;
+      letter-spacing: 3px; margin-bottom: 14px;
+    }
+    .footer-logo span { color: #ff6a00; }
+    .footer-nav { margin-bottom: 12px; }
+    .footer-nav a {
+      color: #666; text-decoration: none;
+      margin: 0 10px; font-size: 0.85rem; cursor: pointer;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: #ff6a00; }
+    .footer-copy { font-size: 0.76rem; color: #444; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hamburger { display: block; }
+      nav {
+        display: none; flex-direction: column;
+        position: absolute; top: 60px; left: 0; right: 0;
+        background: #000; padding: 12px 20px;
+        border-bottom: 1px solid rgba(255,106,0,0.3); z-index: 99;
+      }
+      nav.open { display: flex; }
+      nav a { margin: 8px 0; font-size: 1rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .stat { min-width: 50%; }
+      .char-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-inner">
+      <div class="logo">FREE<span>FIRE</span></div>
+      <button id="hamburger" class="hamburger">☰</button>
+      <nav id="nav">
+        <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+        <a onclick="showPage('karakter')" id="nav-karakter">Karakter</a>
+        <a onclick="showPage('kontak')" id="nav-kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════════ PAGE: HOME ══════════════ -->
+  <div id="page-home" class="page active">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="tagline">BATTLE ROYALE · 50 PEMAIN · 1 PEMENANG</p>
+        <h1>SURVIVE<br/><span>TO WIN</span></h1>
+        <p class="hero-desc">Terjun ke medan perang, kumpulkan senjata, kalahkan semua musuh. Hanya yang terkuat yang bertahan.</p>
+        <div class="hero-btns">
+          <button class="btn btn-orange" onclick="showPage('karakter')">Lihat Karakter</button>
+          <button class="btn btn-outline" onclick="showPage('kontak')">Daftar Sekarang</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <span class="stat-num">1 JUTA+</span>
+        <span class="stat-label">Pemain Aktif</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">50</span>
+        <span class="stat-label">Pemain Per Match</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10 MENIT</span>
+        <span class="stat-label">Durasi Game</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">30+</span>
+        <span class="stat-label">Karakter Unik</span>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2 class="section-title">FITUR UNGGULAN</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="f-icon">🔫</div>
+          <h3>Senjata Beragam</h3>
+          <p>Ratusan pilihan senjata dari pistol, senapan, hingga sniper. Temukan loadout terbaik kamu.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🗺️</div>
+          <h3>Peta Luas</h3>
+          <p>Jelajahi berbagai medan dari hutan, kota, hingga gurun. Setiap sudut bisa jadi persembunyian.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">👥</div>
+          <h3>Mode Squad</h3>
+          <p>Bermain bersama 3 teman dalam satu tim. Koordinasi dan strategi adalah kunci kemenangan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🏆</div>
+          <h3>Ranked Mode</h3>
+          <p>Naikkan rank dari Bronze hingga Heroic. Buktikan kamu yang terbaik di server!</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-logo">FREE<span>FIRE</span></p>
+      <div class="footer-nav">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('karakter')">Karakter</a>
+        <a onclick="showPage('kontak')">Kontak</a>
+      </div>
+      <p class="footer-copy">© 2026 Free Fire Fan Website. Bukan situs resmi Garena.</p>
+    </footer>
+  </div>
+
+  <!-- ══════════════ PAGE: KARAKTER ══════════════ -->
+  <div id="page-karakter" class="page">
+
+    <section class="page-hero">
+      <h1>KARAKTER</h1>
+      <p>Pilih karakter dengan skill unik sesuai gaya bermain kamu. Klik kartu untuk detail.</p>
+    </section>
+
+    <section class="karakter-section">
+
+      <div class="char-card" onclick="openModal('adam')">
+        <div class="char-avatar"><img src="img/Adam.jpeg" alt="Adam"/></div>
+        <div class="char-info">
+          <h3>Adam</h3>
+          <span class="char-role role-assault">Assault</span>
+          <p>Karakter dasar dengan kemampuan seimbang. Cocok untuk pemula.</p>
+          <div class="char-stats">
+            <div><span>HP</span><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+            <div><span>Speed</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div><span>Armor</span><div class="bar"><div class="bar-fill" style="width:55%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card" onclick="openModal('kelly')">
+        <div class="char-avatar"><img src="img/kelly.jpeg" alt="Kelly"/></div>
+        <div class="char-info">
+          <h3>Kelly</h3>
+          <span class="char-role role-speed">Speed</span>
+          <p>Sprinter tercepat. Skill Sprint meningkatkan kecepatan lari.</p>
+          <div class="char-stats">
+            <div><span>HP</span><div class="bar"><div class="bar-fill" style="width:55%"></div></div></div>
+            <div><span>Speed</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div></div>
+            <div><span>Armor</span><div class="bar"><div class="bar-fill" style="width:45%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card" onclick="openModal('moco')">
+        <div class="char-avatar"><img src="img/moco.jpeg" alt="Moco"/></div>
+        <div class="char-info">
+          <h3>Moco</h3>
+          <span class="char-role role-intel">Intel</span>
+          <p>Hacker jenius. Skill Hacker Eye menandai musuh yang tertembak.</p>
+          <div class="char-stats">
+            <div><span>HP</span><div class="bar"><div class="bar-fill" style="width:50%"></div></div></div>
+            <div><span>Speed</span><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+            <div><span>Armor</span><div class="bar"><div class="bar-fill" style="width:50%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card" onclick="openModal('alok')">
+        <div class="char-avatar"><img src="img/Alok.jpeg" alt="DJ Alok"/></div>
+        <div class="char-info">
+          <h3>DJ Alok</h3>
+          <span class="char-role role-support">Support</span>
+          <p>DJ legendaris. Skill Drop the Beat menyembuhkan seluruh tim.</p>
+          <div class="char-stats">
+            <div><span>HP</span><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+            <div><span>Speed</span><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+            <div><span>Armor</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card" onclick="openModal('sonia')">
+        <div class="char-avatar"><img src="img/Sonia.jpeg" alt="Sonia"/></div>
+        <div class="char-info">
+          <h3>Sonia</h3>
+          <span class="char-role role-support">Support</span>
+          <p>Penyanyi pemberani yang turun ke medan perang. Suaranya membangkitkan semangat tim.</p>
+          <div class="char-stats">
+            <div><span>HP</span><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+            <div><span>Speed</span><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+            <div><span>Armor</span><div class="bar"><div class="bar-fill" style="width:55%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="char-card" onclick="openModal('chrono')">
+        <div class="char-avatar"><img src="img/chrono.jpeg" alt="Chrono"/></div>
+        <div class="char-info">
+          <h3>Chrono</h3>
+          <span class="char-role role-assault">Assault</span>
+          <p>Superhero masa depan. Skill Time Turner membuat forcefield peluru.</p>
+          <div class="char-stats">
+            <div><span>HP</span><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+            <div><span>Speed</span><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+            <div><span>Armor</span><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p class="footer-logo">FREE<span>FIRE</span></p>
+      <div class="footer-nav">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('karakter')">Karakter</a>
+        <a onclick="showPage('kontak')">Kontak</a>
+      </div>
+      <p class="footer-copy">© 2026 Free Fire Fan Website. Bukan situs resmi Garena.</p>
+    </footer>
+  </div>
+
+  <!-- ══════════════ PAGE: KONTAK ══════════════ -->
+  <div id="page-kontak" class="page">
+
+    <section class="page-hero">
+      <h1>KONTAK</h1>
+      <p>Daftar dan bergabung bersama komunitas Free Fire kami</p>
+    </section>
+
+    <section class="kontak-section">
+      <div id="sukses" class="alert-sukses" style="display:none;">
+        🎉 Pendaftaran berhasil! Selamat bergabung, Survivor!
+      </div>
+
+      <form id="formKontak" class="kontak-form" onsubmit="kirimForm(event)">
+        <div class="form-group">
+          <label>Nama / Nickname *</label>
+          <input type="text" id="nama" placeholder="Masukkan nickname kamu"/>
+          <small id="errNama" class="err"></small>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="email@example.com"/>
+          <small id="errEmail" class="err"></small>
+        </div>
+        <div class="form-group">
+          <label>Server</label>
+          <select id="server">
+            <option value="">-- Pilih Server --</option>
+            <option>Indonesia</option>
+            <option>Asia Tenggara</option>
+            <option>Global</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mode Favorit</label>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="solo"/> Solo</label>
+            <label><input type="radio" name="mode" value="duo"/> Duo</label>
+            <label><input type="radio" name="mode" value="squad" checked/> Squad</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Pesan *</label>
+          <textarea id="pesan" rows="4" placeholder="Tulis pesan kamu..."></textarea>
+          <small id="errPesan" class="err"></small>
+        </div>
+        <button type="submit" class="btn btn-orange">KIRIM →</button>
+      </form>
+    </section>
+
+    <footer>
+      <p class="footer-logo">FREE<span>FIRE</span></p>
+      <div class="footer-nav">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('karakter')">Karakter</a>
+        <a onclick="showPage('kontak')">Kontak</a>
+      </div>
+      <p class="footer-copy">© 2026 Free Fire Fan Website. Bukan situs resmi Garena.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html
